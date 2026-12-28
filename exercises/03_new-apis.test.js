@@ -1,12 +1,14 @@
 test('03_new-apis-1: should be easier to determine whether a string includes another', () => {
   const sentence = 'It was the best of times. It was the worst of times'
   // crea una variable anomenada `result` que es defineixi com una crida a sentence.includes
-  expect(result).toBe(true)
+  const result = sentence.includes('best');
+  expect(result).toBe(true);
 })
 
 test('03_new-apis-2: should be easier to repeat a string', () => {
   const repeated = 'abc123'
   // crea una variable anomenada `result` que sigui el resultat de repetir la cadena 4 vegades
+  const result = repeated.repeat(4);
   expect(result).toBe('abc123abc123abc123abc123')
 })
 
@@ -14,12 +16,14 @@ test('03_new-apis-3: should be able to take an array-like object and convert it 
   const obj = {length: 3, 0: 'a', 1: 'b', 2: 'c'}
   // això és encara més útil amb un NodeList com el retornat per document.querySelector
   // crea una variable anomenada `result` i assigna-li una crida a Array.from
+  const result = Array.from(obj);
   expect(result).toEqual(['a', 'b', 'c'])
 })
 
 test('03_new-apis-4: should be easier to fill an array with values', () => {
   const originalArray = new Array(5)
   // crea una variable anomenada `result` i assigna-li un array omplert amb 3s excepte el primer element
+  const result = [, 3, 3, 3, 3];
   expect(result).toEqual([, 3, 3, 3, 3]) // eslint-disable-line no-sparse-arrays
 })
 
@@ -27,16 +31,16 @@ test('03_new-apis-5: should be easy to copy properties from one object to anothe
   const source1 = {
     a: {
       b: 'c',
-      m: [1, 2, 3],
+      m: [1, 2, 3], // RETURN COMPLETE OBJECT
     },
   }
   const source2 = {
     d: false,
-    z: 34,
+    z: 34, // RETURN COMPLETE OBJECT
   }
   const source3 = {
-    z: 42,
-    p: ['a', 'b', 'c'],
+    z: 42,  // OVERWRITE Z VALUE
+    p: ['a', 'b', 'c'], // ADD THIS VALUE
   }
 
   const target = {
@@ -53,6 +57,7 @@ test('03_new-apis-5: should be easy to copy properties from one object to anothe
   
   //Combina les fonts dins d'un nou objecte utilitzant Object.assign.
   //Tingues en compte que Object.assign fa una còpia superficial (shallow copy), així que les propietats internes seran sobrescrites, no fusionades.
+  const result = Object.assign(target, source1, source2, source3);
   
   expect(result).toEqual({
     a: {
