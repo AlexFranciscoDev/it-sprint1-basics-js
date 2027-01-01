@@ -1,5 +1,7 @@
 import * as Mathy from '../common/Mathy'
 import * as IndexImport from '../common'
+import _ from 'lodash';
+import lodash from 'lodash';
 // WRITE YOUR IMPORT STATEMENTS HERE
 
 test('can import Mathy', () => {
@@ -11,6 +13,7 @@ test('can import Mathy', () => {
 
 test('06_modules-1: can specify what to import, to only retain pieces of the import', () => {
   // Import `Mathy` again, but pull out only the `sqrt` as mySqrt, and `square` as mySquare
+  const { sqrt: mySqrt, square: mySquare } = Mathy;
   expect(mySqrt).toBeDefined()
   expect(mySquare).toBeDefined()
   expect(mySqrt).toBe(Mathy.sqrt)
@@ -31,6 +34,7 @@ test('06_modules-3: can import Mathy', () => {
 test('06_modules-4: can specify what to import, to only retain pieces of the import', () => {
   // El mòdul Mathy ja està importat amb `import * as Mathy`.
   // Ara importa també la funció `add` utilitzant named imports per poder utilitzar-la directament sense accedir a `Mathy`.
+  const { add } = Mathy;
   expect(add(1, 2)).toBe(3)
 })
 
@@ -40,11 +44,11 @@ test('06_modules-5: can import from my node_modules', () => {
 })
 
 //////// EXTRA CREDIT ////////
-test.skip('Index import', () => {
+test('Index import', () => {
   //I have noticed that using index.js is pretty common pattern
   //If someone has been confused about that maybe this helps
-  expect(IndexImport.variable1).toBe(/* ENTER YOUR GUESS HERE */)
-  expect(IndexImport.variable2).toBe(/* ENTER YOUR GUESS HERE */)
-  expect(IndexImport.variable3).toBe(/* ENTER YOUR GUESS HERE */)
-  expect(IndexImport.variable4).toBe(/* ENTER YOUR GUESS HERE */)
+  expect(IndexImport.variable1).toBe('Bob')
+  expect(IndexImport.variable2).toBe('Kent')
+  expect(IndexImport.variable3).toBe(222)
+  expect(IndexImport.variable4).toBe(false)
 })
